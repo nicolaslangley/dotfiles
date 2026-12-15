@@ -102,3 +102,16 @@ echo "Setting up Ghostty..."
 mkdir -p ~/.config/ghostty
 echo "  Symlinking configuration..."
 ln -sf $DOTFILES_DIR/ghostty/config ~/.config/ghostty/config
+
+# Rex
+echo ""
+echo "Setting up Rex..."
+mkdir -p ~/.config/rex
+echo "  Symlinking configuration..."
+ln -sf $DOTFILES_DIR/rex/init.lua ~/.config/rex/init.lua
+echo ""
+echo "----"
+echo "Note: Rex themes can't be set from init.lua. To use Ayu Mirage, run"
+echo "  'Import Theme File' from the Rex command palette and pick:"
+echo "  $DOTFILES_DIR/rex/themes/Ayu Mirage"
+echo "----"

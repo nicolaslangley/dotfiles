@@ -4,6 +4,7 @@
         "A File Icon",
         "ayu",
         "Copy Filepath With Line Numbers",
+        "Function Name Display",
         "LSP",
         "LSP-clangd",
         "MarkdownPreview",
@@ -13,6 +14,7 @@
         "PlatformSettings",
         "SideBarEnhancements",
         "Switch File Deluxe",
+        "Unity Shader",
         "Visual Studio Dark",
     ],
     "in_process_packages":
