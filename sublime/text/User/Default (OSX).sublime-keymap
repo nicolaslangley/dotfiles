@@ -70,4 +70,12 @@
          { "key": "setting.claude_diff_tab", "operator": "not_equal", "operand": null }
       ]
    },
+   {
+      // Next change in a Claude proposal tab (NeoVintageous takes ctrl+. elsewhere)
+      "keys": ["ctrl+."],
+      "command": "next_modification",
+      "context": [
+         { "key": "setting.claude_diff_tab", "operator": "not_equal", "operand": null }
+      ]
+   },
 ]
