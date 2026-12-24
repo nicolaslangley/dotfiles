@@ -79,6 +79,8 @@ if [ ! -d "$CLAUDE_IDE_DIR" ]; then
   git clone -b diff-review-inline git@github.com:nicolaslangley/sublime-claude-code.git "$CLAUDE_IDE_DIR"
 fi
 ln -sfh "$CLAUDE_IDE_DIR" "$SUBLIME_TEXT_PACKAGE_DIR/Claude Code IDE"
+echo "  Installing subl:// URL handler..."
+zsh "$DOTFILES_DIR/sublime/text/install-subl-url-handler.sh"
 
 # LLDB. We don't manage ~/.lldbinit — it's generated externally, with the type
 # formatter imports written there directly. We only provide opt-in breakpoint

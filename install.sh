@@ -77,5 +77,13 @@ echo "Setting up Tig..."
 echo "  Symlinking tigrc..."
 ln -sf $DOTFILES_DIR/tig/tigrc-$PLATFORM ~/.tigrc
 
+# Claude Code
+echo ""
+echo "Setting up Claude Code..."
+mkdir -p ~/.claude
+echo "  Symlinking CLAUDE.md and AGENTS.md..."
+ln -sf $DOTFILES_DIR/claude/CLAUDE.md ~/.claude/CLAUDE.md
+ln -sf $DOTFILES_DIR/claude/AGENTS.md ~/.claude/AGENTS.md
+
 # Setup scripts (platform-specific)
 source $DOTFILES_DIR/setup-$PLATFORM.sh
