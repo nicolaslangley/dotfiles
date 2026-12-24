@@ -20,7 +20,7 @@ echo "Setting up Homebrew..."
 BREWFILE_PATH="$DOTFILES_DIR/brew/Brewfile"
 if [ -f "$BREWFILE_PATH" ]; then
     echo "  Installing dependencies from $BREWFILE_PATH..."
-    brew bundle check --file="$BREWFILE_PATH" || brew bundle install --file="$BREWFILE_PATH"
+    (brew bundle check --file="$BREWFILE_PATH" || brew bundle install --file="$BREWFILE_PATH") 2>&1 | sed 's/^/  /'
 else
     echo "  Error: Brewfile not found at $BREWFILE_PATH"
 fi
@@ -80,7 +80,7 @@ if [ ! -d "$CLAUDE_IDE_DIR" ]; then
 fi
 ln -sfh "$CLAUDE_IDE_DIR" "$SUBLIME_TEXT_PACKAGE_DIR/Claude Code IDE"
 echo "  Installing subl:// URL handler..."
-zsh "$DOTFILES_DIR/sublime/text/install-subl-url-handler.sh"
+zsh "$DOTFILES_DIR/sublime/text/install-subl-url-handler.sh" 2>&1 | sed 's/^/  /'
 
 # LLDB. We don't manage ~/.lldbinit — it's generated externally, with the type
 # formatter imports written there directly. We only provide opt-in breakpoint
@@ -96,20 +96,6 @@ echo "Setting up Xcode..."
 echo "  Copying Ayu Mirage Theme..."
 mkdir -p ~/Library/Developer/Xcode/UserData/FontAndColorThemes
 cp -f $DOTFILES_DIR/themes/xcode/Ayu\ Mirage.xccolortheme ~/Library/Developer/Xcode/UserData/FontAndColorThemes/
-
-# Alacritty (macOS-specific config)
-echo ""
-echo "Setting up Alacritty..."
-mkdir -p ~/.config/alacritty
-echo "  Symlinking configuration..."
-ln -sf $DOTFILES_DIR/alacritty/alacritty-macos.toml ~/.config/alacritty/alacritty.toml
-
-# Ghostty
-echo ""
-echo "Setting up Ghostty..."
-mkdir -p ~/.config/ghostty
-echo "  Symlinking configuration..."
-ln -sf $DOTFILES_DIR/ghostty/config ~/.config/ghostty/config
 
 # Rex
 echo ""

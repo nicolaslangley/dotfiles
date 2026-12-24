@@ -64,8 +64,8 @@ if [[ ! -f ~/.gitconfig.local ]]; then
   # Create .gitconfig.local with user settings
   cat > ~/.gitconfig.local << EOF
 [user]
-	email = $GIT_EMAIL
-	name = $GIT_USER
+    email = $GIT_EMAIL
+    name = $GIT_USER
 EOF
 else
   echo "  Git local config already exists at ~/.gitconfig.local"

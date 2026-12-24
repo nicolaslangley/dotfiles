@@ -16,12 +16,6 @@ https://www.sublimetext.com/
 Install Sublime Merge from:
 https://www.sublimemerge.com/dev
 
-## MacOS-Specific Setup
-
-### Ghostty
-Install Ghostty from:
-https://ghostty.org/download
-
 ## Windows-Specific Setup
 
 ### Alacritty
