@@ -73,6 +73,12 @@ cp -r "$DOTFILES_DIR/sublime/text/OpenInXcode" "$SUBLIME_TEXT_PACKAGE_DIR/OpenIn
 echo "  Copying LLDBBreakpoints package..."
 rm -rf "$SUBLIME_TEXT_PACKAGE_DIR/LLDBBreakpoints"
 cp -r "$DOTFILES_DIR/sublime/text/LLDBBreakpoints" "$SUBLIME_TEXT_PACKAGE_DIR/LLDBBreakpoints"
+echo "  Symlinking Claude Code IDE package..."
+CLAUDE_IDE_DIR=~/Developer/tools/sublime-claude-code
+if [ ! -d "$CLAUDE_IDE_DIR" ]; then
+  git clone -b diff-review-inline git@github.com:nicolaslangley/sublime-claude-code.git "$CLAUDE_IDE_DIR"
+fi
+ln -sfh "$CLAUDE_IDE_DIR" "$SUBLIME_TEXT_PACKAGE_DIR/Claude Code IDE"
 
 # LLDB. We don't manage ~/.lldbinit — it's generated externally, with the type
 # formatter imports written there directly. We only provide opt-in breakpoint

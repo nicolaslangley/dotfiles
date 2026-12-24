@@ -56,4 +56,18 @@
       "keys": ["super+d"], 
       "command": "open_in_xcode"
    },
+   {
+      "keys": ["ctrl+super+a"],
+      "command": "claude_ide_diff_accept",
+      "context": [
+         { "key": "setting.claude_diff_tab", "operator": "not_equal", "operand": null }
+      ]
+   },
+   {
+      "keys": ["ctrl+super+r"],
+      "command": "claude_ide_diff_reject",
+      "context": [
+         { "key": "setting.claude_diff_tab", "operator": "not_equal", "operand": null }
+      ]
+   },
 ]
