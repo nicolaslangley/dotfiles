@@ -1,20 +1,24 @@
 #!/usr/bin/env bash
 
+# Detect platform - only MacOS / Windows
+if [[ "$OSTYPE" == "darwin"* ]]; then
+  PLATFORM="macos"
+elif [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" ]]; then
+  PLATFORM="windows"
+fi
+
 # Display README with manual installation steps
 cat README.md
+if [[ "$PLATFORM" == "windows" ]]; then
+  echo ""
+  cat README-windows.md
+fi
 echo ""
 read -p "Continue with installation? (y/n) " -n 1 -r
 echo
 if [[ ! $REPLY =~ ^[Yy]$ ]]; then
   echo "Installation cancelled."
   exit 0
-fi
-
-# Detect platform - only MacOS / Windows
-if [[ "$OSTYPE" == "darwin"* ]]; then
-  PLATFORM="macos"
-elif [[ "$OSTYPE" == "msys" || "$OSTYPE" == "cygwin" ]]; then
-  PLATFORM="windows"
 fi
 
 echo ""
