@@ -1,0 +1,158 @@
+%YAML 1.2
+---
+# Find Results syntax with per-language highlighting of result lines.
+# Each result line is highlighted on its own: the embedded syntax is cut off at
+# the end of the line, so multi-line comments and strings don't bleed into the
+# following line numbers or file headers.
+name: Find Results
+scope: text.find-in-files
+version: 2
+hidden: true
+
+variables:
+  # "  12: code" is a match line, "  11  code" is a context line.
+  line_prefix: '^(?:( +[0-9]+)(:)|( +[0-9]+) )'
+
+contexts:
+  main:
+    # A file header picks the language for the lines below it.
+    - match: '^([^ ].*\.(?:c)):\n'
+      scope: meta.file-header.find-in-files
+      captures:
+        1: entity.name.filename.find-in-files
+      push: c-file
+    - match: '^([^ ].*\.(?:cpp|cc|cp|cxx|c\+\+|C|h|hh|hpp|hxx|h\+\+|inl|ipp|ixx|cppm)):\n'
+      scope: meta.file-header.find-in-files
+      captures:
+        1: entity.name.filename.find-in-files
+      push: cpp-file
+    - match: '^([^ ].*\.(?:m)):\n'
+      scope: meta.file-header.find-in-files
+      captures:
+        1: entity.name.filename.find-in-files
+      push: objc-file
+    - match: '^([^ ].*\.(?:mm|M)):\n'
+      scope: meta.file-header.find-in-files
+      captures:
+        1: entity.name.filename.find-in-files
+      push: objcpp-file
+    - match: '^([^ ].*\.(?:cs|csx)):\n'
+      scope: meta.file-header.find-in-files
+      captures:
+        1: entity.name.filename.find-in-files
+      push: cs-file
+    - match: '^([^ ].*\.(?:shader|cginc|compute|hlsl|hlslinc)):\n'
+      scope: meta.file-header.find-in-files
+      captures:
+        1: entity.name.filename.find-in-files
+      push: shader-file
+    - include: results
+
+  c-file:
+    - include: file-end
+    - match: '{{line_prefix}}'
+      captures:
+        1: constant.numeric.line-number.match.find-in-files
+        2: punctuation.line-number.match.find-in-files
+        3: constant.numeric.line-number.find-in-files
+      embed: scope:source.c
+      escape: $
+    - include: results
+
+  cpp-file:
+    - include: file-end
+    - match: '{{line_prefix}}'
+      captures:
+        1: constant.numeric.line-number.match.find-in-files
+        2: punctuation.line-number.match.find-in-files
+        3: constant.numeric.line-number.find-in-files
+      embed: scope:source.c++
+      escape: $
+    - include: results
+
+  objc-file:
+    - include: file-end
+    - match: '{{line_prefix}}'
+      captures:
+        1: constant.numeric.line-number.match.find-in-files
+        2: punctuation.line-number.match.find-in-files
+        3: constant.numeric.line-number.find-in-files
+      embed: scope:source.objc
+      escape: $
+    - include: results
+
+  objcpp-file:
+    - include: file-end
+    - match: '{{line_prefix}}'
+      captures:
+        1: constant.numeric.line-number.match.find-in-files
+        2: punctuation.line-number.match.find-in-files
+        3: constant.numeric.line-number.find-in-files
+      embed: scope:source.objc++
+      escape: $
+    - include: results
+
+  cs-file:
+    - include: file-end
+    - match: '{{line_prefix}}'
+      captures:
+        1: constant.numeric.line-number.match.find-in-files
+        2: punctuation.line-number.match.find-in-files
+        3: constant.numeric.line-number.find-in-files
+      embed: scope:source.cs
+      escape: $
+    - include: results
+
+  # Unity Shader package: source.cg is its HLSL/CG syntax. Used for .shader
+  # files too, since matched lines there are mostly HLSL inside CGPROGRAM.
+  shader-file:
+    - include: file-end
+    - match: '{{line_prefix}}'
+      captures:
+        1: constant.numeric.line-number.match.find-in-files
+        2: punctuation.line-number.match.find-in-files
+        3: constant.numeric.line-number.find-in-files
+      embed: scope:source.cg
+      escape: $
+    - include: results
+
+  # Leave a file block at the next unindented line (next file header or the
+  # footer) so main handles it.
+  file-end:
+    - match: '^(?=[^ \n])'
+      pop: 1
+
+  # The original BetterFindBuffer rules, used for any other file type.
+  results:
+    - match: '^([^ ].*:\n)$'
+      scope: meta.file-header.find-in-files
+      captures:
+        1: entity.name.filename.find-in-files
+    - match: '^( +[0-9]+) '
+      captures:
+        1: constant.numeric.line-number.find-in-files
+    - match: '^( +[0-9]+)(:)(.+\n)$'
+      captures:
+        1: constant.numeric.line-number.match.find-in-files
+        2: punctuation.line-number.match.find-in-files
+        3: match.find-in-files
+    - match: '^ +(\.{2,10}+)$'
+      captures:
+        1: constant.numeric.line-number.find-in-files
+    - match: '^Searching (\d+) files? for (".+")(.+)?$'
+      scope: header.find-in-files
+      captures:
+        1: variable.total_files_count.find-in-files
+        2: string.query.find-in-files
+    - match: '^(\d+) match(?:es)? (?:across|in) (\d+) files?\n'
+      scope: footer.find-in-files
+      captures:
+        1: variable.matched_count.find-in-files
+        2: variable.matched_files_count.find-in-files
+    - match: '^(0) matches\n'
+      scope: footer.find-in-files
+      captures:
+        1: variable.no_matches.find-in-files
+    - match: '^(0) matches'
+      captures:
+        1: variable.no_matches.find-in-files

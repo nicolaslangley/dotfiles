@@ -1,0 +1,17 @@
+{
+	// Merged into the ayu-mirage colour scheme. Only adds Find Results rules.
+	"rules":
+	[
+		{
+			// Full-width band behind each file header in Find Results.
+			"name": "Find Results file header",
+			"scope": "meta.file-header.find-in-files",
+			"background": "#ffcc661f"
+		},
+		{
+			"name": "Find Results file name",
+			"scope": "entity.name.filename.find-in-files",
+			"font_style": "bold"
+		}
+	]
+}

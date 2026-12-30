@@ -171,10 +171,13 @@ class FindInFilesSetReadOnly(sublime_plugin.EventListener):
     def is_find_results(self, view):
         syntax = view.settings().get('syntax', '')
         if syntax:
-            return syntax.endswith("Find Results.hidden-tmLanguage")
+            return syntax.endswith("Find Results.hidden-tmLanguage") or syntax.endswith("Find Results.sublime-syntax")
 
     def on_activated_async(self, view):
         if self.is_find_results(view):
+            # Sublime always gives the results view the built-in tmLanguage syntax.
+            # Swap in ours, which highlights result lines by file language.
+            view.assign_syntax("Packages/BetterFindBuffer/Find Results.sublime-syntax")
             settings = sublime.load_settings('BetterFindBuffer.sublime-settings')
             if settings.get('fold_path_prefix', True):
                 view.run_command('bfb_clear_file_path')
