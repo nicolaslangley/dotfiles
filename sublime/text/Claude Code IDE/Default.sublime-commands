@@ -1,0 +1,128 @@
+[
+	{
+		"caption": "Claude Code IDE: Start Server",
+		"command": "claude_ide_start"
+	},
+	{
+		"caption": "Claude Code IDE: Stop Server",
+		"command": "claude_ide_stop"
+	},
+	{
+		"caption": "Claude Code IDE: Status",
+		"command": "claude_ide_status"
+	},
+	{
+		"caption": "Claude Code IDE: Copy Launch Command (env)",
+		"command": "claude_ide_copy_launch"
+	},
+	{
+		"caption": "Claude Code IDE: Send Selection as @-mention",
+		"command": "claude_ide_at_mention"
+	},
+	{
+		"caption": "Claude Code IDE: Accept Diff",
+		"command": "claude_ide_diff_accept"
+	},
+	{
+		"caption": "Claude Code IDE: Reject Diff",
+		"command": "claude_ide_diff_reject"
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Open Panel",
+		"command": "claude_ide_activity_open"
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Quick List",
+		"command": "claude_ide_activity_quick"
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Refresh",
+		"command": "claude_ide_activity_refresh"
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Toggle Code Files",
+		"command": "claude_ide_activity_toggle_code"
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Hide Project Under Caret",
+		"command": "claude_ide_activity_hide"
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Show Hidden Projects",
+		"command": "claude_ide_activity_show_hidden"
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Edit Always-Hidden List",
+		"command": "claude_ide_activity_edit_hidden"
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Window 1h",
+		"command": "claude_ide_activity_set_window",
+		"args": { "hours": 1 }
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Window 6h",
+		"command": "claude_ide_activity_set_window",
+		"args": { "hours": 6 }
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Window 24h",
+		"command": "claude_ide_activity_set_window",
+		"args": { "hours": 24 }
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Window 3 days",
+		"command": "claude_ide_activity_set_window",
+		"args": { "hours": 72 }
+	},
+	{
+		"caption": "Claude Code IDE: Recent Activity — Window 7 days",
+		"command": "claude_ide_activity_set_window",
+		"args": { "hours": 168 }
+	},
+	{
+		"caption": "Claude Code IDE: Session Tabs — Regroup All Tabs by Session",
+		"command": "claude_ide_session_tabs",
+		"args": { "action": "regroup" }
+	},
+	{
+		"caption": "Claude Code IDE: Session Tabs — Copy Paths (Active Tab's Session)",
+		"command": "claude_ide_session_tabs",
+		"args": { "action": "copy_paths" }
+	},
+	{
+		"caption": "Claude Code IDE: Session Tabs — Fold (Active Tab's Session)",
+		"command": "claude_ide_session_tabs",
+		"args": { "action": "fold" }
+	},
+	{
+		"caption": "Claude Code IDE: Session Tabs — Close (Active Tab's Session)",
+		"command": "claude_ide_session_tabs",
+		"args": { "action": "close" }
+	},
+	{
+		"caption": "Claude Code IDE: Dev — Reload Plugin (with submodules)",
+		"command": "claude_ide_dev_reload"
+	},
+	{
+		"caption": "Claude Code IDE: Dev — Dump State to JSON",
+		"command": "claude_ide_dump_state"
+	},
+	{
+		"caption": "Preferences: Claude Code IDE Settings",
+		"command": "edit_settings",
+		"args": {
+			"base_file": "${packages}/Claude Code IDE/Claude Code IDE.sublime-settings",
+			"default": "// Settings in here override those in \"Claude Code IDE/Claude Code IDE.sublime-settings\"\n{\n\t$0\n}\n"
+		}
+	},
+	{
+		"caption": "Preferences: Claude Code IDE Key Bindings",
+		"command": "edit_settings",
+		"args": {
+			"base_file": "${packages}/Claude Code IDE/Example.sublime-keymap",
+			"user_file": "${packages}/User/Default (${platform}).sublime-keymap",
+			"default": "[\n\t$0\n]\n"
+		}
+	}
+]

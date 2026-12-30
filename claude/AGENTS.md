@@ -24,7 +24,7 @@ If I don't say which stage, assume Explore.
 
 ## Showing files
 When you produce or change a file I should look at (report, plan, notes, a key source file),
-run: `python3 /Users/nicolaslangley/Developer/tools/sublime-claude-code/scripts/open_file.py <path> --no-focus`
+run: `python3 "$HOME/Library/Application Support/Sublime Text/Packages/Claude Code IDE/scripts/open_file.py" <path> --no-focus`
 Use `--start-text "<literal text>"` to select a specific section. Don't use it for every edit.
 
 ## Code references (C/C++ repos with clangd)

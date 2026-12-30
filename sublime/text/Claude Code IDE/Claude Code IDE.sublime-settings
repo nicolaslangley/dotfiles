@@ -1,0 +1,117 @@
+{
+	// Start the IDE server when Sublime starts.
+	"auto_start": true,
+
+	// Open files that Claude shows (openFile) in a right-hand side group,
+	// keeping your own tabs untouched. Set false to open in the active group.
+	"open_in_side_group": true,
+
+	// Diff review layout: "inline" (default) opens only the proposal, as a
+	// tab next to the file, with Sublime's own change markers and every diff
+	// hunk shown inline. Side by side instead: "columns" swaps the window to
+	// two columns (original left, proposal right); "split" halves only the
+	// pane that holds the file. Either way the previous layout and every
+	// tab's position come back when the last review closes — grids included.
+	"diff_layout": "inline",
+
+	// Session tabs: every tab opened by or for a Claude session is coloured
+	// with that session's hue (like a browser tab group) and placed next to
+	// the session's other tabs; the Recent Activity panel underlines the
+	// session's row in the same hue and shows a badge with the open/folded
+	// tab counts (① ⧉3). Right-click a tab, or a session row in the panel,
+	// for the session menu (focus / copy paths / move / fold / close).
+	//
+	// How the colour works: a tab is painted with the background colour of
+	// its own view's colour scheme, so the plugin writes eight hidden colour
+	// schemes (your scheme + a hued background) to Packages/User/Claude Code
+	// IDE Sessions/ and assigns one per session. "palette": "vivid" = eight
+	// evenly spread hues (default, clearly distinct), "scheme" = the colour
+	// scheme's own region colours (softer, matches the scheme). The editor
+	// background of those tabs takes the same hue — "tint" sets how strong
+	// (0 = invisible, 1 = the pure hue; 0.15–0.4 keeps text readable).
+	// Needs a .sublime-color-scheme (not .tmTheme) and
+	// the Default, Default Dark or Adaptive theme (other themes: copy the
+	// rules from Default.sublime-theme in this package). 8 colours; further
+	// sessions stay uncoloured until one frees up.
+	"session_tabs": {
+		"colors": true,
+		"palette": "vivid",
+		"tint": 0.28,
+		"badges": true,
+		"group": true
+	},
+
+	// Fixed server port (1024-65535), or null for a random port.
+	// A fixed port lets you set machine-wide env vars once
+	// (CLAUDE_CODE_SSE_PORT=<port>, ENABLE_IDE_INTEGRATION=true) so every
+	// claude session auto-connects. Falls back to random if busy.
+	"port": null,
+
+	// Name shown in Claude Code's /ide picker and the lock file, followed by
+	// the window's first folder: "Sublime Text (my-repo-feature-x)".
+	"ide_name": "Sublime Text",
+
+	// Send your current file and selection to Claude Code as you move the
+	// cursor (selection_changed). false = never; @-mention still works.
+	"share_selection": true,
+
+	// Debounce for selection_changed notifications (milliseconds).
+	"selection_debounce_ms": 200,
+
+	// Print protocol frames and lifecycle events to the Sublime console
+	// (View > Show Console). Enable when debugging connection issues.
+	"debug": false,
+
+	// Recent Activity panel: files changed by Claude sessions, grouped
+	// project → session → file. Needs the hook script registered in
+	// ~/.claude/settings.json (see README "Recent Activity").
+	"activity_panel": {
+		// false = no panel, no watcher, no polling (a panel restored from the
+		// last session is closed on start). Pair with session_tabs.colors false
+		// for a bare bridge that only opens files and shows diffs.
+		"enabled": true,
+		// Open the panel automatically in every window on start.
+		"auto_open": true,
+		// Group index for the panel (0 = left-most; a 2-column layout is
+		// created when the window has a single group).
+		"group": 0,
+		// Widen the panel's column so at least this many characters fit when
+		// it opens (never more than half the window). 0 = leave the layout alone.
+		"min_width_chars": 34,
+		// Default time window in hours (change per panel with the 1..5 keys).
+		"window_hours": 24,
+		// false = documents & media only (md/txt/html/pdf/office/images/video);
+		// true = every file type. Toggle per panel with "c".
+		"show_code": false,
+		// "all" = every live session's project; "window" = only files under
+		// this window's folders (one Sublime window per project setups).
+		"scope": "all",
+		// Projects to always hide from the panel. Match by directory basename
+		// (e.g. "demo") or by full path. Hide one interactively with the "h"
+		// key inside the panel (that list persists separately and is cleared
+		// with Shift+H / "Show Hidden Projects").
+		"hide_projects": [],
+		// Ceiling per session; with fit_to_view the actual number is derived
+		// from the pane height so every project stays visible without scrolling.
+		"max_files_per_session": 20,
+		// Fit the whole tree to the pane: newest file of every session first
+		// (round-robin), oldest projects folded when even the rows don't fit
+		// (▷ — click to focus one project and expand it fully, ◆).
+		"fit_to_view": true,
+		// How often to poll the hook log and session list (milliseconds).
+		"poll_ms": 2000,
+		// Records older than this are dropped from the logs on start.
+		"keep_days": 7,
+		// Directory names never listed nor watched (matched at any depth).
+		"prune": [
+			".git", "node_modules", ".venv", "venv", "__pycache__", ".next", ".nuxt",
+			"dist", "build", "coverage", ".ruff_cache", ".pytest_cache", ".mypy_cache",
+			".cache", ".turbo", ".playwright-cli", "site-packages", ".claude",
+			"projects", "session-archive", "shell-snapshots", "file-history",
+			"image-cache", "paste-cache", "cache", "logs", "sessions", "tasks", "teams",
+			"jobs", "daemon", "tmp", "uploads", "backups", "statsig", "ide"
+		],
+		// Font size for the panel view only (null = editor default).
+		"font_size": null
+	}
+}
