@@ -31,4 +31,8 @@
 	{
 	    "font_size": 10.0,
 	},
+	"file_icon_theme":
+	"A File Icon (Mono).sublime-file-icons",
+	"font_size": 15,
+	"inactive_sheet_dimming": false
 }

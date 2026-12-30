@@ -2,4 +2,5 @@
 	"activity_panel": { "enabled": false },
 	"session_tabs": { "colors": false },
 	"share_selection": false,
+	"open_in_side_group": false,
 }

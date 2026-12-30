@@ -33,3 +33,7 @@ In replies, every identifier I name (class, function, member, variable, paramete
 - Cited line: [`File.cpp:123`](subl://open?url=file:///abs/path/File.cpp&line=123)
 - File: [`File.cpp`](subl://open?url=file:///abs/path/File.cpp)
 - Absolute paths, spaces as %20.
+- This covers tables, headings and insight blocks too, and every mention, not just the first.
+- Struct members and locals are identifiers: link them as `Owner::member` (or the bare local name) with `path` set to the file that declares them.
+- Names that don't exist in the code yet (proposed fields, types, options) get no backticks: describe them in plain words.
+- Before sending, scan the reply for any backticked span that isn't inside a link or a code block, and link it or rewrite it.
