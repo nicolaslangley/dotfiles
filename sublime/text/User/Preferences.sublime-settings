@@ -42,5 +42,5 @@
 	"folder_exclude_patterns": [".svn", ".git", ".hg", "CVS", ".Trash", ".Trash-*", "artifacts", "build", "ShadowPackages", ".cache", "Logs", "obj", "node_modules", "__pycache__"],
 	// Defaults plus raw/binary/archive files. Still shown in the sidebar, but
 	// skipped by Find in Files and Goto Anything.
-	"binary_file_patterns": ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.ttf", "*.tga", "*.dds", "*.ico", "*.eot", "*.pdf", "*.swf", "*.jar", "*.zip", "*.raw", "*.bin", "*.tar", "*.7z", "*.tar.7z"]
+	"binary_file_patterns": ["*.jpg", "*.jpeg", "*.png", "*.gif", "*.ttf", "*.tga", "*.dds", "*.ico", "*.eot", "*.pdf", "*.swf", "*.jar", "*.zip", "*.raw", "*.bin", "*.tar", "*.7z", "*.tar.7z"],
 }
